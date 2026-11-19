@@ -10,7 +10,16 @@ i18n
   .init({
     fallbackLng: "ar",
     supportedLngs: ["ar", "en"],
-    ns: ["common", "nav", "auth", "team", "companies", "news", "jobs", "applications", "settings", "contactMessages"],
+    ns: [
+      "common",
+      "nav",
+      "auth",
+      "companies",
+      "users",
+      "customers",
+      "opportunities",
+      "activities",
+    ],
     defaultNS: "common",
     detection: {
       order: ["localStorage", "cookie", "htmlTag"],

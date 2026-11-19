@@ -30,7 +30,10 @@ export function LoginForm({ onSubmit, pending }) {
         </p>
       </div>
       <label className="block text-sm font-semibold text-card-foreground">
-        {t("auth:email")}<span className="ms-1 text-destructive" aria-hidden="true">*</span>
+        {t("auth:email")}
+        <span className="ms-1 text-destructive" aria-hidden="true">
+          *
+        </span>
         <input
           disabled={pending}
           autoComplete="username"
@@ -45,7 +48,10 @@ export function LoginForm({ onSubmit, pending }) {
         )}
       </label>
       <label className="block text-sm font-semibold text-card-foreground">
-        {t("auth:password")}<span className="ms-1 text-destructive" aria-hidden="true">*</span>
+        {t("auth:password")}
+        <span className="ms-1 text-destructive" aria-hidden="true">
+          *
+        </span>
         <span className="relative mt-2 block">
           <input
             disabled={pending}

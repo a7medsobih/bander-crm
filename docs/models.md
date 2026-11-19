@@ -1,4 +1,4 @@
-# نظام Bander Management: مرجع الـ Models
+# Bander CRM: Model Reference
 
 > المرجع الوحيد للـ Models في الباك والفرونت. **أي تعديل على model يتعمل هنا الأول**، وبعدها في الكود.
 > التقنيات: Node + Express 5 + Mongoose 9 + Zod | React + Tailwind

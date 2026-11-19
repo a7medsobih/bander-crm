@@ -1,4 +1,8 @@
-# Bander Holding Admin - Project Structure
+# Archived Bander Holding Admin Structure
+
+> This file records the pre-refactor structure only. The current Bander CRM
+> structure and conventions are documented in `crm-architecture.md` and the
+> root `README.md`.
 
 This document describes the source structure of the frontend application. Generated
 directories such as `node_modules/`, `dist/`, and `.git/` are intentionally omitted.

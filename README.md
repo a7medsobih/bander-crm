@@ -1,16 +1,30 @@
-# React + Vite
+# Bander CRM Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend foundation for the Bander CRM. It reuses the existing Vite, React,
+Tailwind, shared UI, authentication, routing, API, React Query, and i18n
+infrastructure from the former administration project.
 
-Currently, two official plugins are available:
+## Current scope
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+This branch is a structural CRM refactor only. No CRM CRUD screens, forms,
+business logic, or new API integrations are implemented yet.
 
-## React Compiler
+Prepared CRM modules: Companies, Users, Customers, Opportunities, and Activities.
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+Each module provides a feature boundary with `api`, `components`, `constants`,
+`hooks`, `pages`, and `schemas` folders. The routed pages intentionally display
+the existing shared placeholder until feature implementation begins.
 
-## Expanding the ESLint configuration
+## Development
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Copy `.env.example` to `.env` and set `VITE_API_BASE_URL`.
+2. Run `npm run dev`.
+3. Run `npm run lint` and `npm run build` before submitting changes.
+
+## Architecture notes
+
+- `src/shared/` is retained as the reusable UI and application infrastructure.
+- `src/features/auth/` remains the active authentication integration.
+- Protected routes, Axios interceptors, token handling, and RTL/LTR behavior
+  are preserved.
+- CRM module requirements and data models are documented in `docs/models.md`.

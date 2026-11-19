@@ -1,12 +1,9 @@
 // src\routes\ProtectedRoute.jsx
 import { Navigate, Outlet, useLocation } from "react-router-dom";
-import { tokenStorage } from "@/shared/api";
 import { useMe } from "@/features/auth";
 export default function ProtectedRoute() {
   const location = useLocation();
   const me = useMe();
-  if (!tokenStorage.hasToken())
-    return <Navigate to="/login" state={{ from: location }} replace />;
   if (me.isLoading)
     return (
       <div className="flex items-center justify-center h-[50vh] py-10">
@@ -14,8 +11,7 @@ export default function ProtectedRoute() {
       </div>
     );
   if (me.isError || !me.data?.isActive) {
-    tokenStorage.clearToken();
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/login" state={{ from: location }} replace />;
   }
   return <Outlet />;
 }

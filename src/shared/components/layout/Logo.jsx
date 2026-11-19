@@ -1,6 +1,6 @@
 import { cn } from "@/shared/utils/cn";
 
-export default function Logo({ className, alt = "Bander Holding" }) {
+export default function Logo({ className, alt = "Bander CRM" }) {
   return (
     <>
       <img

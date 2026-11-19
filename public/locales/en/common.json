@@ -1,9 +1,9 @@
 {
-  "brand": "Bander Holding",
+  "brand": "Bander CRM",
   "save": "Save", "cancel": "Cancel", "delete": "Delete", "edit": "Edit", "search": "Search", "loading": "Loading...", "noData": "No data available", "confirm": "Confirm", "actions": "Actions", "close": "Close",
   "active": "Active", "inactive": "Inactive", "draft": "Draft", "published": "Published",
   "searchPlaceholder": "Search the dashboard...", "notifications": "Notifications", "profile": "Profile", "language": "Language", "arabic": "العربية", "english": "English", "openMenu": "Open menu", "closeMenu": "Close menu", "collapseSidebar": "Collapse sidebar", "expandSidebar": "Expand sidebar", "showPassword": "Show password", "hidePassword": "Hide password", "comingSoon": "This page is coming soon.",
-  "dashboard": { "title": "Dashboard", "description": "Welcome to the Bander Holding admin dashboard.", "comingSoon": "Administration summaries will appear here soon.", "empty": "There is no data to display yet." },
+  "dashboard": { "title": "Dashboard", "description": "Welcome to the Bander CRM dashboard.", "comingSoon": "CRM summaries will appear here in a future phase.", "empty": "There is no data to display yet." },
   "toolbar": { "all": "All", "reset": "Reset", "viewTable": "Table", "viewCards": "Cards" },
   "table": { "selectAllRows": "Select all rows", "selectRow": "Select row", "previous": "Previous", "next": "Next", "pageInfo": "Page {{current}} of {{total}}" },
   "pagination": { "label": "Pagination", "previous": "Previous", "next": "Next", "pageInfo": "Page {{current}} of {{total}}", "showingRange": "Showing {{from}}–{{to}} of {{total}}" },

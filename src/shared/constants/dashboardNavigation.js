@@ -1,4 +1,11 @@
-import { BriefcaseBusiness, Building2, FileText, LayoutDashboard, Mail, Newspaper, Settings, Users } from "lucide-react";
+import {
+  Building2,
+  CalendarCheck2,
+  LayoutDashboard,
+  Target,
+  UserRoundCog,
+  UsersRound,
+} from "lucide-react";
 
 export const dashboardNavigationItems = [
   {
@@ -7,9 +14,9 @@ export const dashboardNavigationItems = [
     icon: LayoutDashboard,
   },
   {
-    key: "team",
-    path: "/team",
-    icon: Users,
+    key: "customers",
+    path: "/customers",
+    icon: UsersRound,
   },
   {
     key: "companies",
@@ -17,16 +24,18 @@ export const dashboardNavigationItems = [
     icon: Building2,
   },
   {
-    key: "news",
-    path: "/news",
-    icon: Newspaper,
+    key: "opportunities",
+    path: "/opportunities",
+    icon: Target,
   },
-  { key: "jobs", path: "/jobs", icon: BriefcaseBusiness },
-  { key: "applications", path: "/applications", icon: FileText },
-  { key: "contactMessages", path: "/contact-messages", icon: Mail },
   {
-    key: "settings",
-    path: "/settings",
-    icon: Settings,
+    key: "activities",
+    path: "/activities",
+    icon: CalendarCheck2,
+  },
+  {
+    key: "users",
+    path: "/users",
+    icon: UserRoundCog,
   },
 ];

@@ -1,1 +1,8 @@
-{ "dashboard": "Dashboard", "team": "Team", "companies": "Companies", "news": "News", "jobs": "Jobs", "applications": "Applications", "contactMessages": "Contact messages", "settings": "Settings" }
+{
+  "dashboard": "Dashboard",
+  "companies": "Companies",
+  "users": "Users",
+  "customers": "Customers",
+  "opportunities": "Opportunities",
+  "activities": "Activities"
+}

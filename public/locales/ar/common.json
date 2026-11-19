@@ -1,5 +1,5 @@
 {
-  "brand": "بندر القابضة",
+  "brand": "Bander CRM",
   "save": "حفظ",
   "cancel": "إلغاء",
   "delete": "حذف",
@@ -29,8 +29,8 @@
   "comingSoon": "هذه الصفحة قيد التجهيز.",
   "dashboard": {
     "title": "لوحة التحكم",
-    "description": "مرحبًا بك في لوحة تحكم Bander Holding.",
-    "comingSoon": "ملخصات الإدارة ستظهر هنا قريبًا.",
+    "description": "مرحبًا بك في لوحة تحكم Bander CRM.",
+    "comingSoon": "ستظهر ملخصات CRM هنا في مرحلة لاحقة.",
     "empty": "لا توجد بيانات لعرضها حاليًا."
   },
   "toolbar": {
