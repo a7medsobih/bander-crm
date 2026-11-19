@@ -1,0 +1,77 @@
+{
+  "eyebrow": "باندر القابضة",
+  "title": "إدارة الشركات",
+  "description": "إدارة الشركات وخدماتها وهويتها البصرية.",
+  "addCompany": "إضافة شركة",
+  "retry": "إعادة المحاولة",
+  "dragHandle": "اسحب لإعادة الترتيب",
+  "orderChanged": "تم تغيير ترتيب الشركات. احفظ التغييرات عند الانتهاء.",
+  "saveOrder": "حفظ الترتيب",
+  "cancelOrder": "إلغاء",
+  "table": {
+    "company": "الشعار والشركة",
+    "subtitle": "العنوان الفرعي",
+    "services": "الخدمات",
+    "status": "الحالة",
+    "order": "الترتيب",
+    "notAvailable": "غير متاح"
+  },
+  "states": {
+    "error": "تعذر تحميل الشركات. حاول مرة أخرى.",
+    "detailError": "تعذر تحميل تفاصيل الشركة. حاول مرة أخرى.",
+    "emptyTitle": "لا توجد شركات بعد",
+    "emptyDescription": "أضف أول شركة لبدء بناء الدليل."
+  },
+  "languages": { "arabic": "العربية", "english": "English" },
+  "dialog": {
+    "addTitle": "إضافة شركة",
+    "editTitle": "تعديل شركة",
+    "description": "أدخل بيانات الشركة باللغتين."
+  },
+  "form": {
+    "title": "العنوان",
+    "subtitle": "العنوان الفرعي",
+    "description": "الوصف",
+    "services": "الخدمات",
+    "serviceTitle": "عنوان الخدمة",
+    "addService": "إضافة خدمة",
+    "removeService": "حذف الخدمة",
+    "contact": "رابط التواصل",
+    "order": "الترتيب",
+    "active": "نشط",
+    "logo": "الشعار",
+    "image": "صورة الشركة",
+    "selectImage": "اختيار صورة",
+    "imageHint": "JPG أو PNG أو WebP — بحد أقصى 5 ميجابايت.",
+    "saveCompany": "حفظ الشركة",
+    "saveChanges": "حفظ التغييرات",
+    "saving": "جارٍ الحفظ..."
+  },
+  "validation": {
+    "required": "هذا الحقل مطلوب.",
+    "max": "الحد الأقصى {{max}} حرفًا.",
+    "order": "يجب أن يكون الترتيب بين 1 و500.",
+    "contact": "أدخل رابطًا صالحًا.",
+    "servicesMax": "يمكن إضافة 100 خدمة كحد أقصى.",
+    "logoRequired": "شعار الشركة مطلوب.",
+    "imageRequired": "صورة الشركة مطلوبة.",
+    "invalidImage": "اختر صورة JPG أو PNG أو WebP لا تتجاوز 5 ميجابايت.",
+    "translationReview": "راجع وأكد الترجمة المقابلة قبل الحفظ."
+  },
+  "preview": "معاينة",
+  "previewTitle": "تفاصيل الشركة",
+  "previewOrder": "الترتيب: {{order}}",
+  "noServices": "لا توجد خدمات مسجلة.",
+  "delete": {
+    "title": "حذف الشركة",
+    "description": "هل أنت متأكد من حذف {{name}}؟ لا يمكن التراجع عن هذا الإجراء.",
+    "confirm": "حذف الشركة"
+  },
+  "messages": {
+    "created": "تمت إضافة الشركة بنجاح.",
+    "updated": "تم تحديث الشركة بنجاح.",
+    "statusUpdated": "تم تحديث حالة الشركة بنجاح.",
+    "deleted": "تم حذف الشركة بنجاح.",
+    "orderSaved": "تم حفظ ترتيب الشركات بنجاح."
+  }
+}

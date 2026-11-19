@@ -1,0 +1,22 @@
+{
+  "eyebrow": "التوظيف",
+  "title": "طلبات التوظيف",
+  "description": "إدارة ومراجعة طلبات المتقدمين للوظائف المتاحة.",
+  "total": "{{count}} طلب",
+  "retry": "إعادة المحاولة",
+  "filters": { "job": "الوظيفة", "status": "حالة الطلب", "allJobs": "كل الوظائف", "allStatuses": "كل الحالات", "reset": "إعادة ضبط الفلاتر" },
+  "status": { "pending": "قيد الانتظار", "reviewing": "قيد المراجعة", "shortlisted": "قائمة المرشحين", "rejected": "مرفوض", "accepted": "مقبول" },
+  "table": { "name": "اسم المتقدم", "email": "البريد الإلكتروني", "phone": "رقم الهاتف", "job": "الوظيفة المتقدم إليها", "submittedAt": "تاريخ التقديم", "status": "الحالة" },
+  "actions": { "open": "عرض تفاصيل الطلب", "openResume": "فتح السيرة الذاتية", "loadingResume": "جارٍ فتح السيرة الذاتية..." },
+  "details": {
+    "title": "تفاصيل طلب التوظيف", "description": "بيانات المتقدم والوظيفة", "currentStatus": "الحالة الحالية", "changeStatus": "تغيير الحالة", "applicantInformation": "بيانات المتقدم", "jobInformation": "بيانات الوظيفة", "applicationInformation": "بيانات الطلب", "resume": "السيرة الذاتية", "resumeHelp": "سيتم إنشاء رابط آمن ومؤقت عند فتح السيرة الذاتية.",
+    "yes": "نعم", "no": "لا",
+    "fields": { "name": "الاسم", "email": "البريد الإلكتروني", "phone": "رقم الهاتف", "residence": "محل الإقامة", "linkedin": "لينكدإن", "portfolio": "معرض الأعمال", "coverLetter": "خطاب التقديم", "job": "الوظيفة", "company": "الشركة", "jobType": "نوع الوظيفة", "workplace": "نمط العمل", "location": "الموقع", "submittedAt": "تاريخ التقديم", "updatedAt": "آخر تحديث", "consent": "الموافقة على الخصوصية", "consentedAt": "تاريخ الموافقة" }
+  },
+  "confirmation": {
+    "rejected": { "title": "رفض الطلب", "description": "هل أنت متأكد من تغيير حالة الطلب إلى مرفوض؟", "confirm": "رفض الطلب" },
+    "accepted": { "title": "قبول الطلب", "description": "هل أنت متأكد من تغيير حالة الطلب إلى مقبول؟", "confirm": "قبول الطلب" }
+  },
+  "messages": { "statusUpdated": "تم تحديث حالة الطلب بنجاح." },
+  "states": { "error": "تعذر تحميل طلبات التوظيف.", "detailsError": "تعذر تحميل هذا الطلب.", "emptyTitle": "لا توجد طلبات توظيف", "emptyDescription": "لا توجد طلبات تطابق عوامل التصفية الحالية." }
+}

@@ -1,0 +1,84 @@
+{
+  "info": {
+    "name": "Bander Management API",
+    "description": "Implemented authentication, company, user, and media endpoints. Login uses the httpOnly cookie automatically managed by Postman's cookie jar.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5001/api/v1" },
+    { "key": "companyId", "value": "000000000000000000000000" },
+    { "key": "userId", "value": "000000000000000000000000" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"Password123\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"currentPassword\": \"Password123\",\n  \"newPassword\": \"NewPassword123\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/auth/password"
+          }
+        },
+        { "name": "Current User", "request": { "method": "GET", "url": "{{baseUrl}}/auth/me" } },
+        { "name": "Logout", "request": { "method": "POST", "url": "{{baseUrl}}/auth/logout" } }
+      ]
+    },
+    {
+      "name": "Companies",
+      "item": [
+        { "name": "List Companies", "request": { "method": "GET", "url": "{{baseUrl}}/companies?page=1&limit=10&search=bander" } },
+        { "name": "Get Company", "request": { "method": "GET", "url": "{{baseUrl}}/companies/{{companyId}}" } },
+        {
+          "name": "Create Company",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Bander Cairo\",\n  \"description\": \"Cairo branch\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/companies"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const body = pm.response.json();", "pm.collectionVariables.set('companyId', body.data.company.id);"] } }]
+        },
+        { "name": "Update Company", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"description\": \"Updated Cairo branch description\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/companies/{{companyId}}" } },
+        { "name": "Set Company Status", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"isActive\": true\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/companies/{{companyId}}/status" } }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        { "name": "List Users", "request": { "method": "GET", "url": "{{baseUrl}}/users?page=1&limit=10&search=sales" } },
+        { "name": "Get User", "request": { "method": "GET", "url": "{{baseUrl}}/users/{{userId}}" } },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"fullName\": \"Sales Employee\",\n  \"email\": \"sales.employee@example.com\",\n  \"password\": \"Password123\",\n  \"companyId\": \"{{companyId}}\",\n  \"roles\": [\"sales\"],\n  \"dataScope\": \"assigned\",\n  \"isActive\": true\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/users"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const body = pm.response.json();", "pm.collectionVariables.set('userId', body.data.user.id);"] } }]
+        },
+        { "name": "Update User", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"fullName\": \"Updated Sales Employee\",\n  \"dataScope\": \"company\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/users/{{userId}}" } },
+        { "name": "Set User Status", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"isActive\": true\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/users/{{userId}}/status" } }
+      ]
+    },
+    {
+      "name": "Media",
+      "item": [
+        { "name": "Upload Media", "request": { "method": "POST", "body": { "mode": "formdata", "formdata": [{ "key": "file", "type": "file", "src": "sample.png" }] }, "url": "{{baseUrl}}/media/upload" } },
+        { "name": "Delete Media", "request": { "method": "DELETE", "url": "{{baseUrl}}/media/000000000000000000000000" } }
+      ]
+    }
+  ]
+}

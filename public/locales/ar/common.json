@@ -1,0 +1,57 @@
+{
+  "brand": "بندر القابضة",
+  "save": "حفظ",
+  "cancel": "إلغاء",
+  "delete": "حذف",
+  "edit": "تعديل",
+  "search": "بحث",
+  "loading": "جارٍ التحميل...",
+  "noData": "لا توجد بيانات",
+  "confirm": "تأكيد",
+  "actions": "إجراءات",
+  "close": "إغلاق",
+  "active": "نشط",
+  "inactive": "غير نشط",
+  "draft": "مسودة",
+  "published": "منشور",
+  "searchPlaceholder": "ابحث في لوحة التحكم...",
+  "notifications": "الإشعارات",
+  "profile": "الملف الشخصي",
+  "language": "اللغة",
+  "arabic": "العربية",
+  "english": "English",
+  "openMenu": "فتح القائمة",
+  "closeMenu": "إغلاق القائمة",
+  "collapseSidebar": "طي القائمة الجانبية",
+  "expandSidebar": "توسيع القائمة الجانبية",
+  "showPassword": "إظهار كلمة المرور",
+  "hidePassword": "إخفاء كلمة المرور",
+  "comingSoon": "هذه الصفحة قيد التجهيز.",
+  "dashboard": {
+    "title": "لوحة التحكم",
+    "description": "مرحبًا بك في لوحة تحكم Bander Holding.",
+    "comingSoon": "ملخصات الإدارة ستظهر هنا قريبًا.",
+    "empty": "لا توجد بيانات لعرضها حاليًا."
+  },
+  "toolbar": {
+    "all": "الكل",
+    "reset": "إعادة تعيين",
+    "viewTable": "جدول",
+    "viewCards": "بطاقات"
+  },
+  "table": {
+    "selectAllRows": "تحديد كل الصفوف",
+    "selectRow": "تحديد الصف",
+    "previous": "السابق",
+    "next": "التالي",
+    "pageInfo": "صفحة {{current}} من {{total}}"
+  },
+  "pagination": {
+    "label": "التصفح",
+    "previous": "السابق",
+    "next": "التالي",
+    "pageInfo": "صفحة {{current}} من {{total}}",
+    "showingRange": "عرض {{from}}–{{to}} من {{total}}"
+  },
+  "modal": { "saving": "جارٍ الحفظ..." }
+}

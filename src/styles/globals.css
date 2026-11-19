@@ -1,0 +1,132 @@
+@import "@fontsource-variable/cairo";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./colors/light.css";
+@import "./colors/dark.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-heading: var(--heading-font);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sand: var(--sand);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) - 0.125rem);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 0.125rem);
+  --radius-xl: calc(var(--radius) + 0.375rem);
+  --radius-2xl: calc(var(--radius) + 0.625rem);
+  --radius-3xl: calc(var(--radius) + 0.875rem);
+  --radius-4xl: calc(var(--radius) + 1.125rem);
+  --shadow-soft: var(--subtle-shadow);
+
+  /* Compatibility aliases for existing semantic component utilities. */
+  --color-bander-background: var(--background);
+  --color-bander-background-gray: var(--muted);
+  --color-bander-background-light: var(--muted);
+  --color-bander-background-secondary: var(--secondary);
+  --color-bander-card-bg: var(--card);
+  --color-bander-foreground: var(--foreground);
+  --color-bander-text-primary: var(--foreground);
+  --color-bander-text-secondary: var(--muted-foreground);
+  --color-bander-text-tertiary: var(--muted-foreground);
+  --color-bander-border: var(--border);
+  --color-bander-border-light: var(--border);
+  --color-bander-primary-light: var(--accent);
+  --color-bander-error: var(--destructive);
+}
+
+:root {
+  --font-body: "Cairo Variable", sans-serif;
+  --heading-font: "Cairo Variable", sans-serif;
+  --bander-width-auth-card: 420px;
+  --bander-header-height: 70px;
+  --bander-z-dropdown: 30;
+  --bander-z-sticky: 20;
+  /* Dialogs must remain above the desktop sidebar (z-50) and header. */
+  --bander-z-modal: 60;
+  --bander-shadow-button: var(--subtle-shadow);
+  --bander-shadow-header: var(--subtle-shadow);
+  --bander-shadow-lg: var(--subtle-shadow);
+  --bander-gradient-card: var(--card);
+  --bander-gradient-header: var(--background);
+}
+
+html[lang="ar"] {
+  --font-body: "Cairo Variable", sans-serif;
+  --heading-font: "Cairo Variable", sans-serif;
+}
+
+html[lang="en"] {
+  --font-body: "Plus Jakarta Sans Variable", sans-serif;
+  --heading-font: "Plus Jakarta Sans Variable", sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--heading-font);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+.bander-card {
+  @apply rounded-2xl border bg-card p-6 shadow-soft;
+}
+
+.bander-card-glass {
+  @apply bg-card/90;
+}

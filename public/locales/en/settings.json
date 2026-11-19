@@ -1,0 +1,46 @@
+{
+  "eyebrow": "Dashboard",
+  "title": "Site settings",
+  "description": "Update contact details, social links, and the footer content shown on the website.",
+  "save": "Save changes",
+  "retry": "Try again",
+  "languages": { "ar": "Arabic", "en": "English" },
+  "sections": {
+    "contact": { "title": "Contact details", "detailsTitle": "Primary contact channels", "description": "The company’s primary contact channels.", "addressDescription": "The address displayed to website visitors." },
+    "social": { "title": "Social media links", "description": "Leave a link blank to hide it from the website." },
+    "footer": { "title": "Footer settings", "description": "Text displayed in the site footer." },
+    "admin": { "title": "Administration", "description": "Choose who receives contact form messages.", "hint": "Contact form messages will be sent to this email address." }
+  },
+  "fields": {
+    "phone": "Phone number",
+    "email": "Email address",
+    "address": "Company address",
+    "copyright": "Copyright",
+    "about": "About the company",
+    "contactRecipientEmail": "Contact form recipient email",
+    "social": { "facebook": "Facebook", "linkedin": "LinkedIn", "instagram": "Instagram", "x": "X", "youtube": "YouTube", "whatsapp": "WhatsApp" }
+  },
+  "validation": {
+    "error": "This language has a validation error.",
+    "email": "Enter a valid email address or leave this field blank.",
+    "url": "Enter a valid HTTP or HTTPS URL, or leave this field blank.",
+    "whatsapp": "Enter a valid international number or wa.me URL.",
+    "phone": "Phone numbers can contain only digits, spaces, hyphens, parentheses, and +.",
+    "phoneMax": "Phone numbers cannot exceed 30 characters.",
+    "max": "This field cannot exceed {{max}} characters."
+  },
+  "tabs": { "ariaLabel": "Site settings sections", "contact": "Contact details", "social": "Social media", "footer": "Footer settings", "admin": "Administration" },
+  "hints": { "whatsapp": "201000000000 or https://wa.me/201000000000" },
+  "states": { "error": "Settings could not be loaded." },
+  "messages": {
+    "updated": "Settings updated successfully.",
+    "noChanges": "There are no changes to save.",
+    "unsaved": "You have unsaved changes.",
+    "saved": "All changes are saved."
+  },
+  "leave": {
+    "title": "Unsaved changes",
+    "description": "You have unsaved changes. Do you want to leave without saving them?",
+    "confirm": "Leave without saving"
+  }
+}

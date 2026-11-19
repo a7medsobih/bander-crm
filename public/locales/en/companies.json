@@ -1,0 +1,12 @@
+{
+  "eyebrow": "Bander Holding", "title": "Companies Management", "description": "Manage companies, their services, and their visual identity.", "addCompany": "Add company", "retry": "Retry", "dragHandle": "Drag to reorder", "orderChanged": "The company order has changed. Save it when you are ready.", "saveOrder": "Save order", "cancelOrder": "Cancel",
+  "table": { "company": "Logo & company", "subtitle": "Subtitle", "services": "Services", "status": "Status", "order": "Order", "notAvailable": "Not available" },
+  "states": { "error": "We could not load the companies. Please try again.", "detailError": "We could not load the company details. Please try again.", "emptyTitle": "No companies yet", "emptyDescription": "Add the first company to start building your directory." },
+  "languages": { "arabic": "Arabic", "english": "English" },
+  "dialog": { "addTitle": "Add company", "editTitle": "Edit company", "description": "Enter the company details in both languages." },
+  "form": { "title": "Title", "subtitle": "Subtitle", "description": "Description", "services": "Services", "serviceTitle": "Service title", "addService": "Add service", "removeService": "Remove service", "contact": "Contact URL", "order": "Order", "active": "Active", "logo": "Logo", "image": "Company image", "selectImage": "Select image", "imageHint": "JPG, PNG, or WebP — maximum 5 MB.", "saveCompany": "Save company", "saveChanges": "Save changes", "saving": "Saving..." },
+  "validation": { "required": "This field is required.", "max": "Maximum {{max}} characters allowed.", "order": "Order must be between 1 and 500.", "contact": "Enter a valid URL.", "servicesMax": "You can add up to 100 services.", "logoRequired": "A logo is required.", "imageRequired": "A company image is required.", "invalidImage": "Choose a JPG, PNG, or WebP image no larger than 5 MB.", "translationReview": "Review and confirm the corresponding translation before saving." },
+  "preview": "Preview", "previewTitle": "Company details", "previewOrder": "Order: {{order}}", "noServices": "No services listed.",
+  "delete": { "title": "Delete company", "description": "Are you sure you want to delete {{name}}? This action cannot be undone.", "confirm": "Delete company" },
+  "messages": { "created": "Company created successfully.", "updated": "Company updated successfully.", "statusUpdated": "Company status updated successfully.", "deleted": "Company deleted successfully.", "orderSaved": "Company order saved successfully." }
+}

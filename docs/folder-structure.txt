@@ -1,0 +1,170 @@
+# Bander Holding Admin - Project Structure
+
+This document describes the source structure of the frontend application. Generated
+directories such as `node_modules/`, `dist/`, and `.git/` are intentionally omitted.
+
+```text
+bander-management-clint/
+├── .cursor/
+│   └── rules/
+│       ├── project-rules.mdc
+│       └── react-query.mdc
+├── .env.example                         # Example environment variables
+├── .eslintrc                            # Legacy ESLint configuration
+├── .gitignore
+├── .vscode/
+│   └── settings.json
+├── public/                              # Static assets served as-is
+│   ├── LogoDark.png                     # Logo for light backgrounds
+│   ├── LogoLight.png                    # Logo for dark backgrounds
+│   └── locales/                         # i18next translation namespaces
+│       ├── ar/                           # Arabic translations
+│       │   ├── applications.json
+│       │   ├── auth.json
+│       │   ├── common.json
+│       │   ├── companies.json
+│       │   ├── contactMessages.json
+│       │   ├── jobs.json
+│       │   ├── nav.json
+│       │   ├── news.json
+│       │   ├── settings.json
+│       │   └── team.json
+│       └── en/                           # English translations
+│           └── Same namespaces as ar/
+├── src/
+│   ├── app/                              # Application-wide configuration
+│   │   ├── i18n/i18n.js                   # Internationalization setup
+│   │   ├── providers/
+│   │   │   ├── AppProviders.jsx
+│   │   │   ├── ThemeProvider.jsx
+│   │   │   ├── ToastProvider.jsx
+│   │   │   └── themeContext.js
+│   │   └── queryClient.js                # React Query client
+│   ├── assets/react.svg
+│   ├── features/                         # Feature-based modules
+│   │   ├── applications/                 # Job applications management
+│   │   │   ├── api/applicationRepository.js
+│   │   │   ├── components/               # Details, filters, status, table
+│   │   │   ├── constants/                # Query keys and statuses
+│   │   │   ├── hooks/useApplications.js
+│   │   │   ├── index.js
+│   │   │   └── pages/ApplicationsPage.jsx
+│   │   ├── auth/                         # Authentication and password actions
+│   │   │   ├── api/authRepository.js
+│   │   │   ├── components/LoginForm.jsx
+│   │   │   ├── constants/authKeys.js
+│   │   │   ├── hooks/                    # Login, logout, current user, password
+│   │   │   ├── index.js
+│   │   │   ├── pages/LoginPage.jsx
+│   │   │   └── schemas/                  # Login and password validation
+│   │   ├── companies/                    # Companies management
+│   │   │   ├── api/companyRepository.js
+│   │   │   ├── components/               # Table and company dialogs
+│   │   │   ├── constants/companyKeys.js
+│   │   │   ├── hooks/useCompanies.js
+│   │   │   ├── index.js
+│   │   │   ├── pages/CompaniesPage.jsx
+│   │   │   └── schemas/companySchema.js
+│   │   ├── contact-messages/             # Contact messages management
+│   │   │   ├── api/contactMessageRepository.js
+│   │   │   ├── components/               # Actions, details, filters, status, table
+│   │   │   ├── constants/contactMessageKeys.js
+│   │   │   ├── hooks/useContactMessages.js
+│   │   │   ├── index.js
+│   │   │   └── pages/ContactMessagesPage.jsx
+│   │   ├── jobs/                         # Jobs management and editor
+│   │   │   ├── api/jobRepository.js
+│   │   │   ├── components/
+│   │   │   │   ├── form/                 # Job form sections and fields
+│   │   │   │   ├── JobForm.jsx
+│   │   │   │   └── JobsTable.jsx
+│   │   │   ├── constants/                # Form configuration and query keys
+│   │   │   ├── hooks/                    # Data, form, and unsaved-change hooks
+│   │   │   ├── index.js
+│   │   │   ├── pages/JobEditorPage.jsx
+│   │   │   ├── pages/JobsPage.jsx
+│   │   │   ├── schemas/jobSchema.js
+│   │   │   └── utils/jobFormUtils.js
+│   │   ├── news/                         # News management and editor
+│   │   │   ├── api/newsRepository.js
+│   │   │   ├── components/               # News form and table
+│   │   │   ├── constants/newsKeys.js
+│   │   │   ├── hooks/useNews.js
+│   │   │   ├── index.js
+│   │   │   ├── pages/                    # NewsPage and NewsEditorPage
+│   │   │   └── schemas/newsSchema.js
+│   │   ├── profile/.gitkeep              # Reserved for the profile feature
+│   │   ├── settings/                     # Admin, contact, footer, and social settings
+│   │   │   ├── api/settingsRepository.js
+│   │   │   ├── components/               # Form fields and settings tabs
+│   │   │   ├── constants/settingsKeys.js
+│   │   │   ├── hooks/useSettings.js
+│   │   │   ├── index.js
+│   │   │   ├── pages/SettingsPage.jsx
+│   │   │   ├── schemas/settingsSchema.js
+│   │   │   └── utils/settingsForm.js
+│   │   └── team/                         # Team members management
+│   │       ├── api/teamRepository.js
+│   │       ├── components/TeamMemberDialog.jsx
+│   │       ├── components/TeamTable.jsx
+│   │       ├── constants/teamKeys.js
+│   │       ├── hooks/useTeam.js
+│   │       ├── index.js
+│   │       ├── pages/TeamPage.jsx
+│   │       └── schemas/teamSchema.js
+│   ├── layouts/
+│   │   ├── AuthLayout.jsx
+│   │   └── DashboardLayout.jsx
+│   ├── pages/
+│   │   ├── FeaturePlaceholderPage.jsx
+│   │   └── HomePage.jsx
+│   ├── routes/                           # Router and route guards
+│   │   ├── ProtectedRoute.jsx
+│   │   ├── PublicRoute.jsx
+│   │   ├── RouteError.jsx
+│   │   └── router.jsx
+│   ├── shared/                           # Reusable code across features
+│   │   ├── api/                          # Axios client, errors, auth, interceptors
+│   │   ├── components/
+│   │   │   ├── data-table/               # Reusable data table primitives
+│   │   │   ├── feedback/                 # Error fallback UI
+│   │   │   ├── layout/                   # Header, sidebar, logo, theme toggle
+│   │   │   ├── pagination/               # Pagination component and helpers
+│   │   │   ├── toolbar/                  # Search, filters, and view controls
+│   │   │   └── ui/                       # Base UI components
+│   │   ├── constants/                    # Navigation constants and placeholders
+│   │   ├── hooks/                        # Theme, view mode, and navigation hooks
+│   │   ├── lib/                          # Toast utilities
+│   │   ├── services/.gitkeep
+│   │   ├── utils/cn.js                   # Class-name utility
+│   │   └── validation/localizedReview.js
+│   ├── styles/
+│   │   ├── colors/
+│   │   │   ├── dark.css
+│   │   │   └── light.css
+│   │   └── globals.css
+│   ├── App.jsx                           # Root application component
+│   └── main.jsx                          # React entry point
+├── docs/
+│   └── folder-structure.txt              # This document
+├── components.json                       # UI component generator configuration
+├── eslint.config.js                      # ESLint flat configuration
+├── index.html                            # Vite HTML entry point
+├── jsconfig.json                         # JavaScript path/editor configuration
+├── package.json                           # Scripts and dependencies
+├── package-lock.json
+├── README.md
+└── vite.config.js                        # Vite configuration
+```
+
+## Conventions
+
+- Put code tied to a business area in `src/features/<feature>/`.
+- Put code reused by two or more features in `src/shared/`.
+- Keep repositories, hooks, components, schemas, constants, utilities, and pages
+  inside the feature they belong to.
+- Add every new translation key to the matching namespace in both
+  `public/locales/ar/` and `public/locales/en/`.
+- Keep feature entry points in each feature's `index.js` when the feature exposes
+  public imports to the rest of the application.
+- Keep generated output and installed dependencies out of this document.
