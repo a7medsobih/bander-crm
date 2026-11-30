@@ -3,13 +3,18 @@ import * as React from "react";
 import { cva } from "class-variance-authority";
 import { cn } from "@/shared/utils/cn";
 import { Tabs as TabsPrimitive } from "radix-ui";
+import { useTranslation } from "react-i18next";
 
-function Tabs({ className, orientation = "horizontal", ...props }) {
+function Tabs({ className, orientation = "horizontal", dir, ...props }) {
+  const { i18n } = useTranslation();
+  const direction = dir ?? i18n.dir(i18n.resolvedLanguage || i18n.language);
+
   return (
     <TabsPrimitive.Root
       data-slot="tabs"
       data-orientation={orientation}
       orientation={orientation}
+      dir={direction}
       className={cn(
         "group/tabs flex gap-2 data-[orientation=horizontal]:flex-col",
         className,

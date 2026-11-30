@@ -1,20 +1,23 @@
-import { Eye, Pencil, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useMe } from "@/features/auth";
-import { DataTable } from "@/shared/components/data-table";
 import { PageHeader } from "@/shared/components/layout/PageHeader";
 import { Pagination } from "@/shared/components/pagination";
 import { SearchFilterToolbar } from "@/shared/components/toolbar";
 import { Button } from "@/shared/components/ui/button";
 import { ConfirmDialog } from "@/shared/components/ui/confirmDialog";
-import { Switch } from "@/shared/components/ui/switch";
 import { appToast } from "@/shared/lib/toast";
 import { showErrorToast } from "@/shared/lib/showErrorToast";
+import { useDebouncedSearch } from "@/shared/hooks/useDebouncedSearch";
+import { LoadingState } from "@/shared/components/feedback/LoadingState";
+import { companyKeys } from "../constants/companyKeys";
 
 import { CompanyDetailsModal } from "../components/CompanyDetailsModal";
 import { CompanyFormModal } from "../components/CompanyFormModal";
+import { CompanyTable } from "../components/CompanyTable";
 import {
   useCompanies,
   useCompany,
@@ -34,7 +37,8 @@ export default function CompaniesPage() {
   const { t } = useTranslation("companies");
   const { data: user } = useMe();
   const [page, setPage] = useState(1);
-  const [search, setSearch] = useState("");
+  const search = useDebouncedSearch();
+  const queryClient = useQueryClient();
   const [status, setStatus] = useState("all");
   const [formCompany, setFormCompany] = useState(undefined);
   const [detailsId, setDetailsId] = useState(null);
@@ -47,12 +51,12 @@ export default function CompaniesPage() {
     () => ({
       page,
       limit: PAGE_SIZE,
-      search,
-      isActive: status === "all" ? "" : status === "active",
+      search: search.search || undefined,
+      isActive: status === "all" ? undefined : status === "active",
     }),
-    [page, search, status],
+    [page, search.search, status],
   );
-  const companiesQuery = useCompanies(params, canView);
+  const companiesQuery = useCompanies(params, canView && !search.isDebouncing);
   const detailsQuery = useCompany(detailsId, canView && Boolean(detailsId));
   const createCompany = useCreateCompany();
   const updateCompany = useUpdateCompany();
@@ -62,7 +66,8 @@ export default function CompaniesPage() {
     callback(value);
   };
   const resetFilters = () => {
-    setSearch("");
+    queryClient.cancelQueries({ queryKey: companyKeys.lists() });
+    search.reset();
     setStatus("all");
     setPage(1);
   };
@@ -104,93 +109,6 @@ export default function CompaniesPage() {
   };
   const handleStatusUpdate = () => updateStatus(statusTarget);
 
-  const columns = [
-      { header: t("fields.name"), accessor: "name", sortable: true },
-      { header: t("fields.code"), accessor: "code", sortable: true },
-      {
-        header: t("fields.description"),
-        accessor: (company) => (
-          <span className="line-clamp-2 text-bander-text-secondary">
-            {company.description || t("details.noDescription")}
-          </span>
-        ),
-      },
-      {
-        header: t("fields.usersCount"),
-        accessor: (company) => company.usersCount ?? 0,
-        align: "center",
-      },
-      {
-        header: t("fields.customersCount"),
-        accessor: (company) => company.customersCount ?? 0,
-        align: "center",
-      },
-      {
-        header: t("fields.status"),
-        accessor: (company) => (
-          <span
-            className={
-              company.isActive
-                ? "rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400"
-                : "rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground"
-            }
-          >
-            {company.isActive ? t("status.active") : t("status.inactive")}
-          </span>
-        ),
-        align: "center",
-      },
-      {
-        header: t("fields.actions"),
-        variant: "actions",
-        align: "end",
-        accessor: (company) => (
-          <>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={(event) => {
-                event.stopPropagation();
-                setDetailsId(company.id ?? company._id);
-              }}
-              aria-label={t("actions.view")}
-            >
-              <Eye size={17} />
-            </Button>
-            {canUpdate && (
-              <>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    setFormCompany(company);
-                  }}
-                  aria-label={t("actions.edit")}
-                >
-                  <Pencil size={17} />
-                </Button>
-                <Switch
-                  checked={company.isActive}
-                  onCheckedChange={() =>
-                    company.isActive
-                      ? setStatusTarget(company)
-                      : updateStatus(company)
-                  }
-                  onClick={(event) => event.stopPropagation()}
-                  aria-label={t(
-                    company.isActive
-                      ? "actions.deactivate"
-                      : "actions.activate",
-                  )}
-                />
-              </>
-            )}
-          </>
-        ),
-      },
-  ];
-
   if (!canView) {
     return (
       <div className="bander-card text-sm text-muted-foreground">
@@ -214,8 +132,12 @@ export default function CompaniesPage() {
         }
       />
       <SearchFilterToolbar
-        searchValue={search}
-        onSearchChange={resetPage(setSearch)}
+        searchValue={search.value}
+        onSearchChange={(value) => {
+          queryClient.cancelQueries({ queryKey: companyKeys.lists() });
+          setPage(1);
+          search.setValue(value);
+        }}
         searchPlaceholder={t("searchPlaceholder")}
         filters={[
           {
@@ -231,12 +153,10 @@ export default function CompaniesPage() {
           },
         ]}
         onReset={resetFilters}
-        showReset={Boolean(search || status !== "all")}
+        showReset={Boolean(search.value || status !== "all")}
       />
-      {companiesQuery.isLoading ? (
-        <div className="bander-card py-12 text-center text-sm text-muted-foreground">
-          {t("states.loading")}
-        </div>
+      {companiesQuery.isLoading || search.isDebouncing ? (
+        <LoadingState />
       ) : companiesQuery.isError ? (
         <div className="bander-card space-y-4 py-12 text-center">
           <p className="text-sm text-destructive">{t("states.error")}</p>
@@ -246,12 +166,13 @@ export default function CompaniesPage() {
         </div>
       ) : (
         <>
-          <DataTable
-            data={companiesQuery.data?.items ?? []}
-            columns={columns}
-            keyExtractor={(company) => company.id ?? company._id}
-            onRowClick={(company) => setDetailsId(company.id ?? company._id)}
-            emptyMessage={t("states.empty")}
+          <CompanyTable
+            items={companiesQuery.data?.items ?? []}
+            canUpdate={canUpdate}
+            onView={setDetailsId}
+            onEdit={setFormCompany}
+            onDeactivate={setStatusTarget}
+            onActivate={updateStatus}
           />
           <Pagination
             className="mt-6"

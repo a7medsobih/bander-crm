@@ -1,4 +1,12 @@
 {
   "title": "العملاء",
-  "description": "ستتم إضافة إدارة العملاء في مرحلة CRM لاحقة."
+  "description": "عرض وإدارة العملاء.",
+  "status": { "lead": "عميل محتمل", "customer": "عميل فعلي", "inactive": "غير نشط", "unknown": "غير معروف" },
+  "fields": { "name": "الاسم", "phone": "التليفون", "email": "البريد الإلكتروني", "company": "الشركة", "status": "الحالة", "assignedTo": "المسؤول", "actions": "الإجراءات" },
+  "validation": { "name": "أدخل الاسم.", "nameMax": "يجب ألا يزيد الاسم عن 150 حرفًا.", "company": "اختر شركة واحدة على الأقل.", "contact": "أدخل تليفونًا أو بريدًا إلكترونيًا.", "phone": "أدخل رقم تليفون صحيحًا.", "email": "أدخل بريدًا إلكترونيًا صحيحًا." },
+  "create": "إضافة عميل", "edit": "تعديل العميل", "claim": "استلام العميل", "unassigned": "غير معيّن", "search": "البحث عن عميل", "selectCompany": "اختر الشركة", "selectCompaniesHint": "اختر شركة واحدة أو أكثر.", "noCompanies": "لا توجد شركات متاحة.", "allStatuses": "كل الحالات", "empty": "لا يوجد عملاء.",
+  "duplicateWarning": "عملاء قد يكونون مكررين:", "continueDuplicate": "المتابعة رغم التكرار", "timeline": "السجل الزمني", "allCompanies": "كل الشركات", "allAssignees": "كل المسؤولين", "allFollowups": "كل المتابعات", "followupState": "حالة المتابعة", "assign": "تعيين", "assignSelected": "تعيين المحدد ({{count}})", "visibleAssigneesOnly": "تظهر هنا أسماء المسؤولين في هذه الصفحة فقط.",
+  "followups": { "overdue": "متأخرة", "today": "اليوم", "upcoming": "قادمة", "none": "لا توجد خطوة تالية" },
+  "tabs": { "overview": "نظرة عامة", "opportunities": "الفرص", "followups": "المتابعات", "notes": "الملاحظات", "quotes": "عروض الأسعار" },
+  "events": { "customer_created": "تم إنشاء العميل", "customer_updated": "تم تعديل العميل", "customer_assigned": "تم تغيير المسؤول", "customer_claimed": "تم استلام العميل", "status_changed": "تم تغيير الحالة", "unknown": "نشاط" }
 }

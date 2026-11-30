@@ -16,6 +16,11 @@ Build the current Bander CRM MVP phase as simply as possible.
 - Use existing styles, tokens, and `cn()`. Keep the UI responsive and RTL/LTR-friendly.
 - Use logical direction classes (`ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`).
 - Kanban uses the existing `@dnd-kit` setup and must also support an accessible non-drag action.
+- Keep pages focused on routing, data orchestration, and page-level state; extract substantial forms, dialogs, filters, and table actions when they have a clear responsibility.
+- Place feature-specific components, hooks, and schemas inside their feature. Put code in `shared/` only when it serves multiple features.
+- Reuse existing UI and feature components before creating new ones; keep one-off markup inline when extraction would not improve readability or reuse.
+- Preserve existing behavior, API contracts, translations, accessibility, and RTL support during refactors; avoid speculative abstractions and unnecessary dependencies.
+- Use the shared `PageBreadcrumb` for detail pages and other nested pages that need navigation to their ancestors; compose it from the existing breadcrumb UI primitives instead of duplicating markup. Translate labels and preserve RTL support.
 
 ## Text and Translations
 

@@ -3,8 +3,8 @@ import { apiClient } from "@/shared/api";
 const unwrap = (response) => response.data?.data ?? response.data;
 
 export const companyRepository = {
-  async getCompanies(params) {
-    const response = await apiClient.get("/companies", { params });
+  async getCompanies(params, signal) {
+    const response = await apiClient.get("/companies", { params, signal });
     const data = unwrap(response);
     const meta = data.pagination ?? response.data?.meta ?? data.meta ?? {};
 

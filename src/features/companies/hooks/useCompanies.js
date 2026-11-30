@@ -6,9 +6,8 @@ import { companyKeys } from "../constants/companyKeys";
 export function useCompanies(params, enabled = true) {
   return useQuery({
     queryKey: companyKeys.list(params),
-    queryFn: () => companyRepository.getCompanies(params),
+    queryFn: ({ signal }) => companyRepository.getCompanies(params, signal),
     enabled,
-    placeholderData: (previousData) => previousData,
   });
 }
 

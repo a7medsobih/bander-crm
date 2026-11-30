@@ -12,6 +12,7 @@ import { UsersPage } from "@/features/users";
 import { CustomersPage } from "@/features/customers";
 import { OpportunitiesPage } from "@/features/opportunities";
 import { ActivitiesPage } from "@/features/activities";
+import CustomerDetailsPage from "@/features/customers/pages/CustomerDetailsPage";
 
 const router = createBrowserRouter([
   {
@@ -43,6 +44,7 @@ const router = createBrowserRouter([
           { path: "/companies", element: <CompaniesPage /> },
           { path: "/users", element: <UsersPage /> },
           { path: "/customers", element: <CustomersPage /> },
+          { path: "/customers/:id", element: <CustomerDetailsPage /> },
           { path: "/opportunities", element: <OpportunitiesPage /> },
           { path: "/activities", element: <ActivitiesPage /> },
         ],

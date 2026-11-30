@@ -1,4 +1,12 @@
 {
   "title": "Customers",
-  "description": "Customer management will be implemented in a future CRM phase."
+  "description": "View and manage customers.",
+  "status": { "lead": "Lead", "customer": "Customer", "inactive": "Inactive", "unknown": "Unknown" },
+  "fields": { "name": "Name", "phone": "Phone", "email": "Email", "company": "Company", "status": "Status", "assignedTo": "Assignee", "actions": "Actions" },
+  "validation": { "name": "Enter a name.", "nameMax": "Name must be 150 characters or less.", "company": "Select at least one company.", "contact": "Enter a phone or email.", "phone": "Enter a valid phone number.", "email": "Enter a valid email address." },
+  "create": "Add customer", "edit": "Edit customer", "claim": "Claim", "unassigned": "Unassigned", "search": "Search customers", "selectCompany": "Select a company", "selectCompaniesHint": "Select one or more companies.", "noCompanies": "No companies are available.", "allStatuses": "All statuses", "empty": "No customers found.",
+  "duplicateWarning": "Possible duplicate customers:", "continueDuplicate": "Create anyway", "timeline": "Timeline", "allCompanies": "All companies", "allAssignees": "All assignees", "allFollowups": "All follow-ups", "followupState": "Follow-up state", "assign": "Assign", "assignSelected": "Assign selected ({{count}})", "visibleAssigneesOnly": "Only assignees on this page are listed.",
+  "followups": { "overdue": "Overdue", "today": "Today", "upcoming": "Upcoming", "none": "No next step" },
+  "tabs": { "overview": "Overview", "opportunities": "Opportunities", "followups": "Follow-ups", "notes": "Notes", "quotes": "Quotes" },
+  "events": { "customer_created": "Customer created", "customer_updated": "Customer updated", "customer_assigned": "Assignee changed", "customer_claimed": "Customer claimed", "status_changed": "Status changed", "unknown": "Activity" }
 }

@@ -1,5 +1,4 @@
 import { RotateCcw } from "lucide-react";
-import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { SearchInput } from "@/shared/components/ui/searchInput";
@@ -15,11 +14,10 @@ import { cn } from "@/shared/utils/cn";
 import { ViewToggle } from "./ViewToggle";
 
 /**
- * Reusable list toolbar: a debounced search field, one or more dropdown
+ * Reusable list toolbar: a search field, one or more dropdown
  * filters, an optional table/cards view toggle and a slot for custom actions.
  *
- * The search value is owned by the parent; this component only debounces the
- * `onSearchChange` callback so pages can wire it straight into a query.
+ * The parent owns the input and the debounced query value.
  *
  * @param {object} props
  * @param {string} props.searchValue
@@ -42,7 +40,6 @@ export function SearchFilterToolbar({
   searchPlaceholder,
   searchAriaLabel,
   searchDisabled = false,
-  debounceMs = 400,
   filters = [],
   view,
   onViewChange,
@@ -54,26 +51,6 @@ export function SearchFilterToolbar({
   className,
 }) {
   const { t } = useTranslation("common");
-  const [localSearch, setLocalSearch] = useState(searchValue ?? "");
-  const [syncedSearch, setSyncedSearch] = useState(searchValue ?? "");
-
-  // Sync the local input when the parent value changes (e.g. on reset).
-  // Adjusting state during render avoids the cascading-render effect warning.
-  if (syncedSearch !== (searchValue ?? "")) {
-    setSyncedSearch(searchValue ?? "");
-    setLocalSearch(searchValue ?? "");
-  }
-
-  useEffect(() => {
-    if (localSearch === (searchValue ?? "")) return undefined;
-
-    const timer = window.setTimeout(() => {
-      onSearchChange(localSearch);
-    }, debounceMs);
-
-    return () => window.clearTimeout(timer);
-  }, [debounceMs, localSearch, onSearchChange, searchValue]);
-
   const showViewToggle = Boolean(view && onViewChange);
   const hasControls =
     filters.length > 0 || showViewToggle || showReset || children || actions;
@@ -81,14 +58,14 @@ export function SearchFilterToolbar({
   return (
     <div
       className={cn(
-        "bander-card-glass flex flex-col gap-4 rounded-2xl border border-bander-border p-4 lg:flex-row lg:items-center",
+        "bander-card-glass flex flex-col gap-4 rounded-2xl border border-bander-border p-4 xl:flex-row xl:items-center",
         className,
       )}
     >
       <SearchInput
         className="min-w-0 flex-1"
-        value={localSearch}
-        onChange={setLocalSearch}
+        value={searchValue ?? ""}
+        onChange={onSearchChange}
         placeholder={searchPlaceholder ?? t("search")}
         ariaLabel={searchAriaLabel ?? searchPlaceholder ?? t("search")}
         disabled={searchDisabled}
@@ -107,7 +84,9 @@ export function SearchFilterToolbar({
                 className="min-w-44"
                 aria-label={filter.ariaLabel ?? filter.placeholder}
               >
-                <SelectValue placeholder={filter.placeholder ?? t("toolbar.all")} />
+                <SelectValue
+                  placeholder={filter.placeholder ?? t("toolbar.all")}
+                />
               </SelectTrigger>
               <SelectContent>
                 {filter.options.map((option) => (
