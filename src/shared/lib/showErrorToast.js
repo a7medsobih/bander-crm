@@ -1,4 +1,4 @@
-import toast from "react-hot-toast";
+import { toast } from "sonner";
 import { getErrorMessage } from "@/shared/api";
 
 let lastMessage = null;

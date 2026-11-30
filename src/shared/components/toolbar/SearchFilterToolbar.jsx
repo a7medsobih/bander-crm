@@ -3,7 +3,13 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { SearchInput } from "@/shared/components/ui/searchInput";
-import { Select } from "@/shared/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/shared/components/ui/select";
 import { cn } from "@/shared/utils/cn";
 
 import { ViewToggle } from "./ViewToggle";
@@ -93,14 +99,28 @@ export function SearchFilterToolbar({
           {filters.map((filter) => (
             <Select
               key={filter.key}
-              className="min-w-44"
               value={filter.value}
               onValueChange={filter.onChange}
-              options={filter.options}
-              placeholder={filter.placeholder ?? t("toolbar.all")}
-              ariaLabel={filter.ariaLabel ?? filter.placeholder}
               disabled={filter.disabled}
-            />
+            >
+              <SelectTrigger
+                className="min-w-44"
+                aria-label={filter.ariaLabel ?? filter.placeholder}
+              >
+                <SelectValue placeholder={filter.placeholder ?? t("toolbar.all")} />
+              </SelectTrigger>
+              <SelectContent>
+                {filter.options.map((option) => (
+                  <SelectItem
+                    key={option.value}
+                    value={option.value}
+                    disabled={option.disabled}
+                  >
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           ))}
 
           {children}

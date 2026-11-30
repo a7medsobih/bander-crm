@@ -7,5 +7,8 @@
   "toolbar": { "all": "All", "reset": "Reset", "viewTable": "Table", "viewCards": "Cards" },
   "table": { "selectAllRows": "Select all rows", "selectRow": "Select row", "previous": "Previous", "next": "Next", "pageInfo": "Page {{current}} of {{total}}" },
   "pagination": { "label": "Pagination", "previous": "Previous", "next": "Next", "pageInfo": "Page {{current}} of {{total}}", "showingRange": "Showing {{from}}–{{to}} of {{total}}" },
-  "modal": { "saving": "Saving..." }
+  "modal": { "saving": "Saving..." },
+  "retry": "Try again",
+  "companySwitcher": { "label": "Active company", "noCompanies": "No companies yet" },
+  "errors": { "network": "Network error. Please try again.", "badRequest": "Invalid request.", "forbidden": "You are not allowed to do this.", "notFound": "Record not found.", "conflict": "This conflicts with an existing record.", "server": "Server error. Please try again.", "unknown": "Something went wrong." }
 }

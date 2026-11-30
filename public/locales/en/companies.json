@@ -1,4 +1,57 @@
 {
   "title": "Companies",
-  "description": "Company management will be implemented in a future CRM phase."
+  "description": "Manage companies, their status, and linked CRM records.",
+  "searchPlaceholder": "Search companies by name...",
+  "fields": {
+    "name": "Company name",
+    "code": "Company code",
+    "description": "Description",
+    "usersCount": "Users",
+    "customersCount": "Customers",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "status": { "active": "Active", "inactive": "Inactive" },
+  "filters": { "status": "Company status", "all": "All statuses" },
+  "actions": {
+    "add": "Add company",
+    "create": "Create company",
+    "edit": "Edit company",
+    "view": "View company details",
+    "activate": "Activate company",
+    "deactivate": "Deactivate company",
+    "saveChanges": "Save changes",
+    "retry": "Try again"
+  },
+  "form": {
+    "createTitle": "Add company",
+    "createDescription": "Create a new company for the CRM.",
+    "editTitle": "Edit company",
+    "editDescription": "Update the company details."
+  },
+  "details": { "title": "Company details", "noDescription": "No description provided" },
+  "states": {
+    "loading": "Loading companies...",
+    "empty": "No companies match your search or filters.",
+    "error": "We could not load companies. Please try again.",
+    "forbidden": "You do not have permission to view companies."
+  },
+  "confirmDeactivate": {
+    "title": "Deactivate company?",
+    "description": "{{name}} will no longer be active. You can activate it again later."
+  },
+  "messages": {
+    "created": "Company created successfully.",
+    "updated": "Company updated successfully.",
+    "activated": "Company activated successfully.",
+    "deactivated": "Company deactivated successfully."
+  },
+  "validation": {
+    "nameMin": "Company name must be at least 2 characters.",
+    "codeMin": "Company code must be at least 2 characters.",
+    "codeMax": "Company code cannot exceed 24 characters.",
+    "codeFormat": "Use letters, numbers, underscores, or hyphens only.",
+    "nameMax": "Company name cannot exceed 120 characters.",
+    "descriptionMax": "Description cannot exceed 1000 characters."
+  }
 }

@@ -2,6 +2,7 @@ import { Bell, Menu, Search, UserRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import ThemeToggle from "@/shared/components/layout/ThemeToggle";
+import CompanySwitcher from "@/shared/components/layout/CompanySwitcher";
 
 export default function DashboardHeader({ onOpenMobileMenu }) {
   const { t, i18n } = useTranslation(["common", "nav"]);
@@ -31,6 +32,8 @@ export default function DashboardHeader({ onOpenMobileMenu }) {
           {t("common:brand")}
         </p>
       </div>
+
+      <CompanySwitcher />
 
       <button
         type="button"

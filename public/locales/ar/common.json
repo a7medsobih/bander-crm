@@ -53,5 +53,8 @@
     "pageInfo": "صفحة {{current}} من {{total}}",
     "showingRange": "عرض {{from}}–{{to}} من {{total}}"
   },
-  "modal": { "saving": "جارٍ الحفظ..." }
+  "modal": { "saving": "جارٍ الحفظ..." },
+  "retry": "حاول مرة أخرى",
+  "companySwitcher": { "label": "الشركة النشطة", "noCompanies": "لا توجد شركات بعد" },
+  "errors": { "network": "تعذر الاتصال بالشبكة.", "badRequest": "بيانات الطلب غير صحيحة.", "forbidden": "لا تملك صلاحية تنفيذ هذا الإجراء.", "notFound": "السجل غير موجود.", "conflict": "هناك تعارض مع سجل موجود.", "server": "حدث خطأ بالخادم.", "unknown": "حدث خطأ غير متوقع." }
 }

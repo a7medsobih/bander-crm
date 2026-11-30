@@ -1,43 +1,33 @@
-# Archived Bander Holding Admin Structure
+# Bander CRM Dashboard Structure
 
-> This file records the pre-refactor structure only. The current Bander CRM
-> structure and conventions are documented in `crm-architecture.md` and the
-> root `README.md`.
+This document describes the current source structure of the Bander CRM dashboard. Generated directories such as `node_modules/`, `dist/`, and `.git/` are intentionally omitted.
 
-This document describes the source structure of the frontend application. Generated
-directories such as `node_modules/`, `dist/`, and `.git/` are intentionally omitted.
+> Updated to reflect the implementation as of November 2026. The tree below is intentionally a navigational overview: the feature and shared-component directories contain the individual files listed in their respective source folders.
 
 ```text
-bander-management-clint/
-├── .cursor/
-│   └── rules/
-│       ├── project-rules.mdc
-│       └── react-query.mdc
-├── .env.example                         # Example environment variables
-├── .eslintrc                            # Legacy ESLint configuration
+bander-crm-/
+├── .env.example                          # Example environment variables
+├── .eslintrc                             # Legacy ESLint configuration
 ├── .gitignore
 ├── .vscode/
-│   └── settings.json
-├── public/                              # Static assets served as-is
-│   ├── LogoDark.png                     # Logo for light backgrounds
-│   ├── LogoLight.png                    # Logo for dark backgrounds
-│   └── locales/                         # i18next translation namespaces
+│   └── settings.json                     # Workspace editor settings
+├── public/
+│   ├── LogoDark.png                      # Logo for light backgrounds
+│   ├── LogoLight.png                     # Logo for dark backgrounds
+│   └── locales/                          # i18next translation namespaces
 │       ├── ar/                           # Arabic translations
-│       │   ├── applications.json
+│       │   ├── activities.json
 │       │   ├── auth.json
 │       │   ├── common.json
 │       │   ├── companies.json
-│       │   ├── contactMessages.json
-│       │   ├── jobs.json
+│       │   ├── customers.json
 │       │   ├── nav.json
-│       │   ├── news.json
-│       │   ├── settings.json
-│       │   └── team.json
-│       └── en/                           # English translations
-│           └── Same namespaces as ar/
+│       │   ├── opportunities.json
+│       │   └── users.json
+│       └── en/                           # English translations; same namespaces
 ├── src/
 │   ├── app/                              # Application-wide configuration
-│   │   ├── i18n/i18n.js                   # Internationalization setup
+│   │   ├── i18n/i18n.js                  # Internationalization setup
 │   │   ├── providers/
 │   │   │   ├── AppProviders.jsx
 │   │   │   ├── ThemeProvider.jsx
@@ -45,14 +35,10 @@ bander-management-clint/
 │   │   │   └── themeContext.js
 │   │   └── queryClient.js                # React Query client
 │   ├── assets/react.svg
-│   ├── features/                         # Feature-based modules
-│   │   ├── applications/                 # Job applications management
-│   │   │   ├── api/applicationRepository.js
-│   │   │   ├── components/               # Details, filters, status, table
-│   │   │   ├── constants/                # Query keys and statuses
-│   │   │   ├── hooks/useApplications.js
+│   ├── features/                         # CRM feature boundaries
+│   │   ├── activities/
 │   │   │   ├── index.js
-│   │   │   └── pages/ApplicationsPage.jsx
+│   │   │   └── pages/ActivitiesPage.jsx
 │   │   ├── auth/                         # Authentication and password actions
 │   │   │   ├── api/authRepository.js
 │   │   │   ├── components/LoginForm.jsx
@@ -61,66 +47,23 @@ bander-management-clint/
 │   │   │   ├── index.js
 │   │   │   ├── pages/LoginPage.jsx
 │   │   │   └── schemas/                  # Login and password validation
-│   │   ├── companies/                    # Companies management
-│   │   │   ├── api/companyRepository.js
-│   │   │   ├── components/               # Table and company dialogs
-│   │   │   ├── constants/companyKeys.js
-│   │   │   ├── hooks/useCompanies.js
+│   │   ├── companies/
 │   │   │   ├── index.js
-│   │   │   ├── pages/CompaniesPage.jsx
-│   │   │   └── schemas/companySchema.js
-│   │   ├── contact-messages/             # Contact messages management
-│   │   │   ├── api/contactMessageRepository.js
-│   │   │   ├── components/               # Actions, details, filters, status, table
-│   │   │   ├── constants/contactMessageKeys.js
-│   │   │   ├── hooks/useContactMessages.js
+│   │   │   └── pages/CompaniesPage.jsx
+│   │   ├── customers/
 │   │   │   ├── index.js
-│   │   │   └── pages/ContactMessagesPage.jsx
-│   │   ├── jobs/                         # Jobs management and editor
-│   │   │   ├── api/jobRepository.js
-│   │   │   ├── components/
-│   │   │   │   ├── form/                 # Job form sections and fields
-│   │   │   │   ├── JobForm.jsx
-│   │   │   │   └── JobsTable.jsx
-│   │   │   ├── constants/                # Form configuration and query keys
-│   │   │   ├── hooks/                    # Data, form, and unsaved-change hooks
+│   │   │   └── pages/CustomersPage.jsx
+│   │   ├── opportunities/
 │   │   │   ├── index.js
-│   │   │   ├── pages/JobEditorPage.jsx
-│   │   │   ├── pages/JobsPage.jsx
-│   │   │   ├── schemas/jobSchema.js
-│   │   │   └── utils/jobFormUtils.js
-│   │   ├── news/                         # News management and editor
-│   │   │   ├── api/newsRepository.js
-│   │   │   ├── components/               # News form and table
-│   │   │   ├── constants/newsKeys.js
-│   │   │   ├── hooks/useNews.js
-│   │   │   ├── index.js
-│   │   │   ├── pages/                    # NewsPage and NewsEditorPage
-│   │   │   └── schemas/newsSchema.js
-│   │   ├── profile/.gitkeep              # Reserved for the profile feature
-│   │   ├── settings/                     # Admin, contact, footer, and social settings
-│   │   │   ├── api/settingsRepository.js
-│   │   │   ├── components/               # Form fields and settings tabs
-│   │   │   ├── constants/settingsKeys.js
-│   │   │   ├── hooks/useSettings.js
-│   │   │   ├── index.js
-│   │   │   ├── pages/SettingsPage.jsx
-│   │   │   ├── schemas/settingsSchema.js
-│   │   │   └── utils/settingsForm.js
-│   │   └── team/                         # Team members management
-│   │       ├── api/teamRepository.js
-│   │       ├── components/TeamMemberDialog.jsx
-│   │       ├── components/TeamTable.jsx
-│   │       ├── constants/teamKeys.js
-│   │       ├── hooks/useTeam.js
+│   │   │   └── pages/OpportunitiesPage.jsx
+│   │   └── users/
 │   │       ├── index.js
-│   │       ├── pages/TeamPage.jsx
-│   │       └── schemas/teamSchema.js
+│   │       └── pages/UsersPage.jsx
 │   ├── layouts/
 │   │   ├── AuthLayout.jsx
 │   │   └── DashboardLayout.jsx
 │   ├── pages/
-│   │   ├── FeaturePlaceholderPage.jsx
+│   │   ├── FeaturePlaceholderPage.jsx    # Temporary CRM feature screen
 │   │   └── HomePage.jsx
 │   ├── routes/                           # Router and route guards
 │   │   ├── ProtectedRoute.jsx
@@ -128,18 +71,17 @@ bander-management-clint/
 │   │   ├── RouteError.jsx
 │   │   └── router.jsx
 │   ├── shared/                           # Reusable code across features
-│   │   ├── api/                          # Axios client, errors, auth, interceptors
+│   │   ├── api/                          # Axios client, auth, interceptors, errors
 │   │   ├── components/
-│   │   │   ├── data-table/               # Reusable data table primitives
+│   │   │   ├── data-table/               # Reusable data-table primitives
 │   │   │   ├── feedback/                 # Error fallback UI
 │   │   │   ├── layout/                   # Header, sidebar, logo, theme toggle
 │   │   │   ├── pagination/               # Pagination component and helpers
 │   │   │   ├── toolbar/                  # Search, filters, and view controls
 │   │   │   └── ui/                       # Base UI components
-│   │   ├── constants/                    # Navigation constants and placeholders
+│   │   ├── constants/dashboardNavigation.js
 │   │   ├── hooks/                        # Theme, view mode, and navigation hooks
-│   │   ├── lib/                          # Toast utilities
-│   │   ├── services/.gitkeep
+│   │   ├── lib/                          # Toast helpers
 │   │   ├── utils/cn.js                   # Class-name utility
 │   │   └── validation/localizedReview.js
 │   ├── styles/
@@ -150,25 +92,36 @@ bander-management-clint/
 │   ├── App.jsx                           # Root application component
 │   └── main.jsx                          # React entry point
 ├── docs/
-│   └── folder-structure.txt              # This document
+│   ├── collection.json                   # API collection/reference
+│   ├── crm-architecture.md               # CRM boundaries and future rules
+│   ├── folder-structure.txt              # This document
+│   ├── frontend-guide.md                 # Frontend implementation guidance
+│   ├── management-system-SRS.txt         # System requirements specification
+│   └── models.md                         # CRM models and access rules
 ├── components.json                       # UI component generator configuration
 ├── eslint.config.js                      # ESLint flat configuration
 ├── index.html                            # Vite HTML entry point
 ├── jsconfig.json                         # JavaScript path/editor configuration
-├── package.json                           # Scripts and dependencies
+├── package.json                          # Scripts and dependencies
 ├── package-lock.json
 ├── README.md
 └── vite.config.js                        # Vite configuration
 ```
 
+## Implemented details
+
+- `features/auth/` includes the API repository, `LoginForm`, auth query-key constants, login/logout/current-user/password hooks, and login/password schemas.
+- `features/companies/` includes the API repository, company form and details modals, query-key constants, `useCompanies`, and the company schema in addition to its route page.
+- `shared/api/` contains the Axios client, interceptors, token storage, API-error handling, and its public entry point.
+- `shared/components/` includes concrete reusable modules for data tables, feedback, layout, pagination, toolbar controls, and base UI controls.
+- `shared/hooks/` provides `useTheme`, `useViewMode`, and `useUnsavedChangesGuard`; `shared/lib/` provides toast and error-toast helpers.
+
 ## Conventions
 
-- Put code tied to a business area in `src/features/<feature>/`.
-- Put code reused by two or more features in `src/shared/`.
-- Keep repositories, hooks, components, schemas, constants, utilities, and pages
-  inside the feature they belong to.
-- Add every new translation key to the matching namespace in both
-  `public/locales/ar/` and `public/locales/en/`.
-- Keep feature entry points in each feature's `index.js` when the feature exposes
-  public imports to the rest of the application.
-- Keep generated output and installed dependencies out of this document.
+- Put CRM code tied to a business area in `src/features/<feature>/`.
+- Keep reusable application infrastructure in `src/shared/`.
+- CRM modules currently provide their route entry pages only. As each module is implemented, add its `api`, `components`, `constants`, `hooks`, and `schemas` folders inside its feature boundary.
+- Use `src/shared/api/` and feature hooks for CRM data access; do not introduce a parallel data layer.
+- Add every rendered translation key to its matching namespace in both `public/locales/ar/` and `public/locales/en/`.
+- Keep CRM routes beneath the protected dashboard route.
+- Treat `docs/models.md` as the source of truth for CRM models and access rules.

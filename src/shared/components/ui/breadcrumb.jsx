@@ -1,5 +1,5 @@
 import * as React from "react"
-import { cn } from "cn"
+import { cn } from "@/shared/utils/cn"
 import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { Slot } from "radix-ui"

@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import toast from "react-hot-toast";
+import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { showErrorToast } from "@/shared/lib/showErrorToast";
 import { authRepository } from "../api/authRepository";
